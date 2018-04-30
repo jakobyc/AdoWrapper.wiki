@@ -14,9 +14,9 @@ public TestRepository : Repository
 	public DataTable GetUser(string id, string name, string email)
 	{
 		AdoParameters parameters = new AdoParameters();
-		parameters.add("@id", id);
-		parameters.add("@name", name);
-		parameters.add("@email", email);
+		parameters.Add("@id", id);
+		parameters.Add("@name", name);
+		parameters.Add("@email", email);
 
 		return GetDataTable(@"
 				SELECT *

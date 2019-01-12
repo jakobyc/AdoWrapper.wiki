@@ -9,9 +9,8 @@ public UserRepository : Repository
 		parameters.Add("@name", name);
 		parameters.Add("email", email);
 
-		return ExecuteNonQuery(@"
-				       INSERT INTO Users (DisplayName, Email)
-				       VALUES (@name, @email)", parameters);
+		return ExecuteNonQuery(@"INSERT INTO Users (DisplayName, Email)
+				         VALUES (@name, @email)", parameters);
 	}
 }
 ```

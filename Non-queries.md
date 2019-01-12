@@ -1,7 +1,7 @@
 ```
-public TestRepository : Repository
+public UserRepository : Repository
 {
-	public TestRepository() : base("ConnectionStringName") { }
+	public UserRepository(RepositoryConfig config) : base(config) { }
 
 	public int AddUser(string name, string email)
 	{
@@ -10,8 +10,8 @@ public TestRepository : Repository
 		parameters.Add("email", email);
 
 		return ExecuteNonQuery(@"
-				INSERT INTO Users (DisplayName, Email)
-				VALUES (@name, @email)", parameters);
+				       INSERT INTO Users (DisplayName, Email)
+				       VALUES (@name, @email)", parameters);
 	}
 }
 ```

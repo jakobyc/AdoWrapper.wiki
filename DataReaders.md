@@ -39,28 +39,19 @@ public UserRepository : Repository
 
     public ICollection<User> GetUsers()
     {
-        ICollection<User> users = new List<User>();
-
-	using (IDbConnection connection = CreateConnection())
-	{
-	    using (IDbCommand command = CreateCommand(connection, "SELECT * FROM Users"))
-	    {
-	        using (IDataReader reader = command.ExecuteReader())
-		{
-		    while (reader.Read())
-		    {
-		        // Mapping logic:
-		        User user = new User();
-		        user.Id = reader["Id"].ToString();
-		        user.DisplayName = reader["Name"].ToString();
-			user.Email = reader["Email"].ToString();
-			user.EmailConfirmed = Convert.ToBoolean(reader["Confirmed"]);
-			user.JoinedDate = Convert.ToDateTime(reader["JoinedOn"]);
-
-			users.Add(user);
-		    }
-		}
-	    }
+        return Execute("SELECT * FROM Users"
+                       // This can be replaced with a mapping function for improved readability:
+                       (reader) =>
+                       {
+                           return new User()
+                           {
+                               Id = reader.Get<string>("Id"),
+                               DisplayName = reader.Get<string>("Name"),
+                               Email = reader.Get<string>("Email"),
+                               EmailConfirmed = reader.Get<bool>("Confirmed"),
+                               JoinedDate = reader.Get<DateTime>("JoinedOn")
+                           };
+                       });
 	}
 	return users;
     }

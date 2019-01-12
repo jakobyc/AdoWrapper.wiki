@@ -18,12 +18,11 @@ public UserRepository : Repository
 		parameters.Add("@name", name);
 		parameters.Add("@email", email);
 
-		return GetDataTable(@"
-				    SELECT *
-				    FROM Users
-				    WHERE Id = @id
-				      AND Name = @name
-				      AND Email = @email", parameters);
+		return GetDataTable(@"SELECT *
+				      FROM Users
+				      WHERE Id = @id
+				        AND Name = @name
+				        AND Email = @email", parameters);
 	}
 }
 ```

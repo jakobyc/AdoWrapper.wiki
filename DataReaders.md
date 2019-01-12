@@ -20,9 +20,9 @@ public class User
 
 ### Repository:
 ```
-public TestRepository : Repository
+public UserRepository : Repository
 {
-	public TestRepository(RepositoryConfig config) : base(config) { }
+	public UserRepository(RepositoryConfig config) : base(config) { }
 
 	public ICollection<User> GetUsers()
 	{
@@ -33,9 +33,9 @@ public TestRepository : Repository
 
 ## Without mapping:
 ```
-public TestRepository : Repository
+public UserRepository : Repository
 {
-    public TestRepository(RepositoryConfig config) : base(config) { }
+    public UserRepository(RepositoryConfig config) : base(config) { }
 
     public ICollection<User> GetUsers()
     {

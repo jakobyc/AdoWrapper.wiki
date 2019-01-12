@@ -35,7 +35,7 @@ public TestRepository : Repository
 ```
 public TestRepository : Repository
 {
-    public TestRepository() : base("ConnectionStringName") { }
+    public TestRepository(RepositoryConfig config) : base(config) { }
 
     public ICollection<User> GetUsers()
     {

@@ -1,8 +1,8 @@
 
 ```
-public TestRepository : Repository
+public UserRepository : Repository
 {
-	public TestRepository() : base("ConnectionStringName") { }
+	public UserRepository(RepositoryConfig config) : base(config) { }
 
 	// Without parameters:
 	public DataTable GetUsers()
@@ -19,11 +19,11 @@ public TestRepository : Repository
 		parameters.Add("@email", email);
 
 		return GetDataTable(@"
-				SELECT *
-				FROM Users
-				WHERE Id = @id
-				AND Name = @name
-				AND Email = @email", parameters);
+				    SELECT *
+				    FROM Users
+				    WHERE Id = @id
+				      AND Name = @name
+				      AND Email = @email", parameters);
 	}
 }
 ```
